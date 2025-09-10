@@ -52,7 +52,7 @@ serde_json = ["dep:serde_json", "std"]
 toml = ["dep:toml", "std"]
 
 [dependencies]
-deepmerge-derive = { path = "deepmerge-derive", optional = true }
+deepmerge-derive = { version = "0.1.0", path = "deepmerge-derive", optional = true }
 indexmap = { version = "2", optional = true }
 serde_json = { version = "1", optional = true }
 toml = { version = "0.9", optional = true }
