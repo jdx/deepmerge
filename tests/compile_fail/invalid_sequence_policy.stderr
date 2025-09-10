@@ -1,0 +1,5 @@
+error: Invalid sequence policy 'invalid_policy'. Allowed values: append, prepend, union, extend, intersect
+ --> tests/compile_fail/invalid_sequence_policy.rs:4:26
+  |
+4 | #[merge(policy(sequence = "invalid_policy"))]
+  |                          ^^^^^^^^^^^^^^^^

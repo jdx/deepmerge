@@ -1,0 +1,28 @@
+[package]
+name = "deepmerge-derive"
+version.workspace = true
+edition = "2024"
+description = "Derive macro for the DeepMerge trait with typed attribute support"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+categories = ["development-tools::procedural-macro-helpers"]
+keywords = ["derive", "macro", "merge", "deep", "procedural"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { workspace = true, features = ["full", "extra-traits"] }
+quote.workspace = true
+proc-macro2.workspace = true
+darling.workspace = true
+
+[dev-dependencies]
+deepmerge = { path = "..", features = ["derive", "std", "alloc", "indexmap"] }
+indexmap = "2"
+trybuild = "1"

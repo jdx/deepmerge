@@ -1,0 +1,63 @@
+[workspace]
+members = [
+    ".",
+    "deepmerge-derive",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["@jdx"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/jdx/deepmerge"
+homepage = "https://github.com/jdx/deepmerge"
+description = "A flexible deep merge library with policy-driven merging and derive macros"
+keywords = ["merge", "deep", "struct", "derive", "policy"]
+categories = ["data-structures", "development-tools"]
+rust-version = "1.85.1"
+
+[workspace.dependencies]
+# Shared dependencies for the workspace
+darling = "0.21"
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+# Main package definition
+[package]
+name = "deepmerge"
+version.workspace = true
+edition = "2024"
+description = "Deep merge functionality with policy-driven merging and derive macro support"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+categories = ["data-structures", "config", "development-tools"]
+keywords = ["merge", "config", "deep", "derive", "policy"]
+readme = "README.md"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["std", "derive"]
+derive = ["dep:deepmerge-derive"]
+std = ["alloc"]
+alloc = []
+indexmap = ["dep:indexmap"]
+serde_json = ["dep:serde_json", "std"]
+toml = ["dep:toml", "std"]
+
+[dependencies]
+deepmerge-derive = { path = "deepmerge-derive", optional = true }
+indexmap = { version = "2", optional = true }
+serde_json = { version = "1", optional = true }
+toml = { version = "0.9", optional = true }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+proptest = "1"
+trybuild = "1"

@@ -1,0 +1,5 @@
+error: Invalid string policy 'invalid_string_policy'. Allowed values: concat, keep, replace, or a path expression like StringMerge::ConcatWithSep(", ")
+ --> tests/compile_fail/invalid_string_policy.rs:4:23
+  |
+4 | #[merge(policy(string = "invalid_string_policy"))]
+  |                         ^^^^^^^^^^^^^^^^^^^^^^

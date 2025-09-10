@@ -1,0 +1,5 @@
+error: Unknown policy type: unknown_policy
+ --> tests/compile_fail/unknown_policy_type.rs:4:16
+  |
+4 | #[merge(policy(unknown_policy = "some_value"))]
+  |                ^^^^^^^^^^^^^
