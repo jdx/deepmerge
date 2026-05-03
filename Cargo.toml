@@ -61,3 +61,6 @@ toml = { version = "0.9", optional = true }
 serde = { version = "1", features = ["derive"] }
 proptest = "1"
 trybuild = "1"
+
+[profile.dev]
+debug = 1
